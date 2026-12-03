@@ -61,8 +61,8 @@ def enriched(item, model, request=local_request):
         if not isinstance(name,str) or not 2<=len(name)<=45 or name not in source: continue
         name=next((n for n,v in CATALOG.items() if name in v[1]),name)
         if name not in base["companies"]: base["companies"].append(name)
-        biz=generated(row.get("business"),row["evidence"],120)
-        hist=generated(row.get("history"),row["evidence"],160)
+        biz=generated(row.get("business"),source,120)
+        hist=generated(row.get("history"),source,160)
         if biz or hist: profiles[name]=[biz,hist]
     base.update(mode="本地模型辅助",profiles=profiles)
     return base
