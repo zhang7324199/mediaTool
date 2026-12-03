@@ -115,4 +115,14 @@ def related(current, older):
     if not results:
         return [],""
     key=hits[0][5]
+    for _,_,_,prior,_,obj in hits[:3]:
+        before,after=prior["title"],current["title"]
+        if re.search(r"计划|预计|尚未|拟|否认|传闻|有望|将|[?？]",after):
+            continue
+        if obj in ("猎鹰9号","星链") and re.search("暂停|停飞|未发射",before) and re.search("恢复.*发射|复飞",after):
+            return results,f"前一期报道了「{obj}」发射中断，本条记录恢复发射。恢复一次说明停顿已有变化，能否回到原有节奏还要看随后多次发射的间隔。"
+        if re.search("预览版|内测|公测",before) and re.search("正式版|全面开放|正式上线",after):
+            return results,f"「{obj}」从测试走到正式开放，变化的是可用范围。是否有更多用户持续付费，需要后续的使用和续费数据。"
+        if obj=="国补" and re.search("网传|传闻|拟",before) and re.search("正式发布|印发|正式公布",after):
+            return results,"对补贴的讨论从消息流传进入文件发布阶段。具体人群、品类和执行日期仍应以正式文件为准，不能沿用旧闻里的猜测。"
     return results,f"围绕「{key}」已有前后两次报道。可以确认该议题持续受到关注；仅凭报道次数，还不能判断业务增长或政策已经落地。"
