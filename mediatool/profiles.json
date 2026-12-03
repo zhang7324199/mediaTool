@@ -1,0 +1,118 @@
+[
+  [
+    "字节跳动",
+    [
+      "字节跳动",
+      "字节剪映",
+      "ByteDance"
+    ],
+    "经营内容平台与创作工具，包括今日头条和抖音。",
+    "2012 年创立；2016 年推出抖音，产品从资讯分发扩展到短视频。",
+    "https://www.bytedance.com/en/about"
+  ],
+  [
+    "可口可乐公司",
+    [
+      "可口可乐",
+      "Coca-Cola"
+    ],
+    "经营饮料品牌，并与装瓶合作伙伴生产分销。",
+    "1886 年首杯可口可乐在亚特兰大售出；瓶装业务让销售走出了汽水柜台。",
+    "https://www.coca-colacompany.com/about-us/history"
+  ],
+  [
+    "苹果",
+    [
+      "苹果公司",
+      "苹果",
+      "Apple",
+      "iPhone",
+      "iPad"
+    ],
+    "设计消费电子产品及其软硬件平台。",
+    "2007 年发布第一代 iPhone，将电话、音乐播放器与移动上网整合进触屏设备。",
+    "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/"
+  ],
+  [
+    "英伟达",
+    [
+      "英伟达",
+      "NVIDIA"
+    ],
+    "设计图形处理器和加速计算平台。",
+    "1993 年创立；CUDA 让开发者能用 GPU 做图形渲染以外的通用计算。",
+    "https://www.nvidia.com/en-us/about-nvidia/corporate-timeline/"
+  ],
+  [
+    "Anthropic",
+    [
+      "Anthropic",
+      "Claude"
+    ],
+    "开发 AI 模型，向企业和开发者提供 Claude。",
+    "2023 年推出 Claude，将助手通过聊天界面和 API 提供给外部客户。",
+    "https://www.anthropic.com/news/introducing-claude"
+  ],
+  [
+    "阿里云",
+    [
+      "阿里云",
+      "Alibaba Cloud"
+    ],
+    "为企业提供计算、存储及模型服务，是阿里巴巴集团的云业务。",
+    "2011 年杭州地域上线，2013 年扩展到北京；后来云平台也提供基础模型服务。",
+    "https://www.alibabacloud.com/en/about"
+  ],
+  [
+    "阿里巴巴集团",
+    [
+      "阿里巴巴",
+      "Alibaba Group"
+    ],
+    "经营电商平台，并提供云计算和 AI 服务。",
+    "1999 年在杭州成立，早期帮助中小企业在线做生意；此后业务扩展至云计算。",
+    "https://www.alibabagroup.com/en-US/about-alibaba"
+  ],
+  [
+    "蔚来",
+    [
+      "蔚来汽车",
+      "蔚来",
+      "NIO"
+    ],
+    "生产智能电动汽车，并提供补能和换电服务。",
+    "2014 年成立；ES8 从产品发布走到量产交付，使整车销售和补能服务有了用户基础。",
+    "https://www.nio.com/about"
+  ],
+  [
+    "Meta",
+    [
+      "Meta",
+      "脸书",
+      "Facebook"
+    ],
+    "运营社交平台，也研发虚拟与增强现实产品。",
+    "2021 年公司从 Facebook 更名为 Meta，区分集团品牌和旗下社交应用。",
+    "https://about.fb.com/news/2021/10/facebook-company-is-now-meta/"
+  ],
+  [
+    "腾讯",
+    [
+      "腾讯",
+      "Tencent"
+    ],
+    "提供社交、游戏和企业数字服务。",
+    "1998 年成立，早期从即时通信起步；2011 年推出微信，业务延伸到移动社交。",
+    "https://www.tencent.com/en-us/about.html"
+  ],
+  [
+    "三星电子",
+    [
+      "三星电子",
+      "Samsung Electronics"
+    ],
+    "生产消费电子、移动设备与半导体。",
+    "1969 年成立，后来从家电制造扩展到芯片和移动设备。",
+    "https://www.samsung.com/us/about-us/company-info/"
+  ]
+]
