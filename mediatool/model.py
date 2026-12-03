@@ -1,6 +1,5 @@
 """Optional, explicit local Ollama enrichment; no hosted API or key required."""
 import json
-import os
 import re
 from urllib.request import Request, build_opener, ProxyHandler
 

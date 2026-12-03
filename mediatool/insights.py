@@ -98,7 +98,9 @@ def related(current, older):
     for row in older:
         if row["stamp"] >= current["stamp"] or row["source"] != current["source"]:
             continue
-        b=json.loads(row["analysis"])
+        b=row.get("decoded") if isinstance(row,dict) else None
+        if b is None:
+            b=json.loads(row["analysis"])
         names=set(a.get("subjects",[])) & set(b.get("subjects",[]))
         objs=set(a.get("topics",[])) & set(b.get("topics",[]))
         common_events=set(a.get("events",[])) & set(b.get("events",[]))
