@@ -31,6 +31,13 @@ def task_name(root=ROOT):
     return "MediaTool-36kr-"+suffix
 
 
+def read_task_export(raw, console_encoding):
+    # schtasks may emit OEM text with an XML declaration that still says UTF-16.
+    if raw.startswith((b"\xff\xfe",b"\xfe\xff")) or b"\0" in raw[:20]:
+        return ET.fromstring(raw)
+    return ET.fromstring(raw.decode(console_encoding).lstrip("\ufeff"))
+
+
 def task_xml(root,python,day):
     task=ET.Element("Task",version="1.2",xmlns=NS)
     def add(parent,tag,value=None,**attrs):
@@ -70,7 +77,7 @@ def install():
         existing=subprocess.run(["schtasks","/Query","/TN",name,"/XML"],capture_output=True)
         if existing.returncode==0:
             raw=existing.stdout
-            previous=ET.fromstring(raw[raw.find(b"<"):] if not raw.startswith((b"\xff\xfe",b"\xfe\xff")) and b"\0" not in raw[:20] else raw)
+            previous=read_task_export(raw,"oem")
             command=previous.findtext(".//{*}Exec/{*}Command","")
             wd=previous.findtext(".//{*}Exec/{*}WorkingDirectory","")
             args=previous.findtext(".//{*}Exec/{*}Arguments","")
