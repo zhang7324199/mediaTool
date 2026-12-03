@@ -13,6 +13,8 @@ def main():
     parser=argparse.ArgumentParser(description="氪读 · 8点1氪本地新闻阅读台")
     parser.add_argument("--db",type=Path,default=DEFAULT_DB,help="数据库位置")
     sub=parser.add_subparsers(dest="command",required=True)
+    sub.add_parser("install-schedule",help="为当前 Windows 用户安装每日采集任务")
+    sub.add_parser("scheduled",help="定时运行：已采集当日刊期则跳过")
     grab=sub.add_parser("sync",help="检查当天或指定日期并归档")
     grab.add_argument("--date",type=date.fromisoformat,default=None)
     grab.add_argument("--days",type=int,choices=range(1,31),default=1,metavar="1..30")
@@ -20,6 +22,15 @@ def main():
     serve.add_argument("--port",type=int,default=8765)
     serve.add_argument("--offline",action="store_true",help="启动时不联网检查")
     args=parser.parse_args()
+    if args.command=="install-schedule":
+        from .schedule import install
+        install()
+        return 0
+    if args.command=="scheduled":
+        from .schedule import scheduled
+        result=scheduled(args.db)
+        print(json.dumps(result,ensure_ascii=False))
+        return int(result["state"]=="error")
     if args.command=="sync":
         result=sync(args.db,args.date or now().date(),args.days)
         print(json.dumps(result,ensure_ascii=False))

@@ -71,3 +71,9 @@ class ArchiveTest(unittest.TestCase):
         self.assertEqual(self.collect(Offline())["state"],"error")
         with db(self.path) as c: c.execute("INSERT INTO lease VALUES(1,'worker',9999999999)")
         self.assertEqual(self.collect()["state"],"busy")
+
+    def test_historical_issue_with_wrong_date_does_not_hide_today(self):
+        result=self.collect(days=2)
+        self.assertEqual(result["state"],"ok")
+        self.assertEqual(result["items"],4)
+        self.assertIn("历史期次待复核",result["note"])

@@ -113,14 +113,22 @@ def run_sync(path, day, *, days=1, pages=None, analyze=basic, licenses=None):
         pages = pages if pages is not None else PublicPages()
         entries = candidates(pages.get("/user/"+AUTHOR), day-timedelta(days=days-1), day)
         found_today = False
+        history_errors = []
         for ident, date_ in sorted(entries.items(), key=lambda p:p[1], reverse=True):
             with db(path) as c:
                 if not c.execute("UPDATE lease SET until=? WHERE id=1 AND token=?", (time.time()+600,token)).rowcount:
                     raise SourceError("检查任务已被接替")
                 if date_ < day and c.execute("SELECT 1 FROM issues WHERE id=?", (ident,)).fetchone():
                     continue
-            issue = parse_issue(pages.get("/p/"+ident), ident, date_)
-            save_issue(path, issue, analyze, (licenses or {}).get(ident, ""))
+            html = pages.get("/p/"+ident)
+            try:
+                issue = parse_issue(html, ident, date_)
+                save_issue(path, issue, analyze, (licenses or {}).get(ident, ""))
+            except (SourceError, KeyError, TypeError, ValueError):
+                if date_ == day:
+                    raise
+                history_errors.append(str(date_)+" / "+ident)
+                continue
             found_today |= date_ == day
             n += 1
             total += len(issue.items)
@@ -129,6 +137,8 @@ def run_sync(path, day, *, days=1, pages=None, analyze=basic, licenses=None):
             note = "当日刊期已核对"
         if days > 1:
             note += "；已检查作者公开列表可见的近 %d 天" % days
+        if history_errors:
+            note += "；以下历史期次待复核："+"、".join(history_errors)
     except HTTPError as exc:
         note, state = f"来源返回 HTTP {exc.code}，已停止本轮检查", "error"
         if exc.code in (429, 503):
